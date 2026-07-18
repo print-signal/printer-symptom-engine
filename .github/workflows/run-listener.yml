@@ -1,0 +1,36 @@
+name: Run Automated Forum Listener
+
+on:
+  # Allows you to click a button to start it manually whenever you want
+  workflow_dispatch:
+  
+  # Runs automatically every hour to check for new symptoms on the web
+  schedule:
+    - cron: '0 * * * *'
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Download your repository files into the cloud container
+    - name: Checkout Repository Code
+      uses: actions/checkout@v4
+
+    # 2. Boot up Node.js version 22 (built-in native WebSocket/network support)
+    - name: Set up Node.js Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    # 3. Cleanly install dependencies from package.json without modifying tracking states
+    - name: Install Dependencies
+      run: npm ci
+
+    # 4. Fire up the engine and inject your secret security tokens securely
+    - name: Run Symptom Engine Loop
+      run: node listen.js
+      env:
+        REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+        REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        REDDIT_REFRESH_TOKEN: ${{ secrets.REDDIT_REFRESH_TOKEN }}
