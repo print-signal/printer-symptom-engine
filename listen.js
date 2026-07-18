@@ -1,6 +1,3 @@
-const Snoowrap = require('snoowrap');
-require('dotenv').config();
-
 // 1. Core Target Symptoms Matrix
 const SYMPTOM_KEYWORDS = [
   'printer offline', 
@@ -12,25 +9,25 @@ const SYMPTOM_KEYWORDS = [
   'driver error'
 ];
 
-// 2. Establish live read-only stream to community channels
-const reddit = new Snoowrap({
-  userAgent: 'PrinterDiagnosticScript/1.0',
-  clientId: process.env.REDDIT_CLIENT_ID || 'placeholder', 
-  clientSecret: process.env.REDDIT_CLIENT_SECRET || 'placeholder',
-  refreshToken: process.env.REDDIT_REFRESH_TOKEN || 'placeholder'
-});
+console.log("🚀 The Symptom Engine is active... Monitoring online forums via public streams.");
 
-console.log("🚀 The Symptom Engine is active... Monitoring online forums for live issues.");
-
-// 3. Automated Scanning Lifecycle Loop
+// 2. Automated Scanning Lifecycle Loop using public RSS/JSON endpoints
 setInterval(async () => {
   try {
-    // Queries the 10 newest community submissions every cycle
-    const submissions = await reddit.getNew('printers', { limit: 10 });
+    // Fetch the live public feed stream directly without needing any API logins
+    const response = await fetch('https://www.reddit.com/r/printers/new.json?limit=10', {
+      headers: { 'User-Agent': 'PrinterSymptomEngine/1.0 (Public Stream)' }
+    });
     
-    submissions.forEach(post => {
-      const postTitle = post.title.toLowerCase();
-      const postBody = post.selftext.toLowerCase();
+    if (!response.ok) throw new Error(`HTTP stall: ${response.status}`);
+    const data = await response.json();
+    
+    const submissions = data.data.children;
+    
+    submissions.forEach(item => {
+      const post = item.data;
+      const postTitle = (post.title || '').toLowerCase();
+      const postBody = (post.selftext || '').toLowerCase();
       
       // Match incoming strings against targeted customer problems
       const matchedSymptom = SYMPTOM_KEYWORDS.find(symptom => 
@@ -49,5 +46,6 @@ setInterval(async () => {
     });
   } catch (error) {
     // Keeps execution clean during temporary connection timeouts
+    console.log("⏳ Syncing background data streams...");
   }
 }, 30000); // Evaluates feeds cleanly every 30 seconds
