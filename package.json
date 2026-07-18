@@ -1,0 +1,13 @@
+{
+  "name": "printer-symptom-engine",
+  "version": "1.0.0",
+  "description": "Autonomous printer support triage pipeline",
+  "main": "listen.js",
+  "scripts": {
+    "start": "node listen.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "snoowrap": "^1.27.0"
+  }
+}
