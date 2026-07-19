@@ -1,0 +1,23 @@
+name: Run Programmatic SEO Generator
+
+on:
+  workflow_dispatch: # Allows manual verification run directly via the UI button
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository Code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Compile Programmatic Maps
+      run: node generate-pages.js
