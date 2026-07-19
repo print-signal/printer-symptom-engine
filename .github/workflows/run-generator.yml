@@ -1,7 +1,7 @@
 name: Run Programmatic SEO Generator
 
 on:
-  workflow_dispatch: # Allows manual verification run directly via the UI button
+  workflow_dispatch:
 
 jobs:
   generate:
@@ -19,7 +19,7 @@ jobs:
     - name: Install Dependencies
       run: npm install
 
-   - name: Compile Programmatic Maps
+    - name: Compile Programmatic Maps
       run: node generate-pages.js
       env:
         NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
