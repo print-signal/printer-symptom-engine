@@ -7,7 +7,7 @@ const SYMPTOM_KEYWORDS = [
   'grinding noise',
   'stuck in queue', 
   'driver error'
-]; // [cite: 101]
+];
 
 console.log("🚀 The Symptom Engine is running a public sweep...");
 
@@ -33,8 +33,8 @@ async function sweepForSymptoms() {
 
       if (matchedSymptom) {
         console.log(`\n🚨 LIVE SYMPTOM MATCH CAPTURED: "${matchedSymptom.toUpperCase()}"`);
-        console.log(`📌 Title: ${post.title}`); [cite: 117]
-        console.log(`🔗 Link to Post: https://reddit.com${post.permalink}`); [cite: 117]
+        console.log(`📌 Title: ${post.title}`);
+        console.log(`🔗 Link to Post: https://reddit.com${post.permalink}`);
         
         console.log(`💡 AUTOMATED PITCH BLUEPRINT TO PASTE:`);
         console.log(`"Hey! Noticed your printer is throwing a '${matchedSymptom}' stall. Instead of wrestling with a 20-page manual, you can input your model into this interactive web triage tool to clear the signal path automatically: https://your-app-link.vercel.app/fix/ ... "`);
